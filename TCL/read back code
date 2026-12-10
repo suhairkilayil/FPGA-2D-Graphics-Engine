@@ -1,0 +1,57 @@
+set base 0xC2000000
+for {set row 0} {$row < 80} {incr row} {
+    for {set b 0} {$b < 5} {incr b} {
+        set offset [expr {(row*640)+(b * 128)}]
+        set addr [format "0x%08X" [expr {$base + $offset}]]
+        create_hw_axi_txn -force fb_rd [get_hw_axis hw_axi_1] -type READ -address $addr -len 32
+        run_hw_axi [get_hw_axi_txns fb_rd]
+        set d [get_property DATA [get_hw_axi_txns fb_rd]]
+        for {set i 31} {$i >= 0} {incr i -1} {
+            set idx1 [expr {$i * 8}]
+            set idx2 [expr {$idx1 + 7}]
+            scan [string range $d $idx1 $idx2] "%x" v
+            set p0 [expr {$v & 65535}]
+            set p1 [expr {($v >> 16) & 65535}]
+            puts -nonewline [format "%04X %04X " $p0 $p1]
+        }
+    }
+    puts ""
+}
+set base 0xC2000000
+for {set row 80} {$row < 160} {incr row} {
+    for {set b 0} {$b < 5} {incr b} {
+        set offset [expr {(row*640)+(b * 128)}]
+        set addr [format "0x%08X" [expr {$base + $offset}]]
+        create_hw_axi_txn -force fb_rd [get_hw_axis hw_axi_1] -type READ -address $addr -len 32
+        run_hw_axi [get_hw_axi_txns fb_rd]
+        set d [get_property DATA [get_hw_axi_txns fb_rd]]
+        for {set i 31} {$i >= 0} {incr i -1} {
+            set idx1 [expr {$i * 8}]
+            set idx2 [expr {$idx1 + 7}]
+            scan [string range $d $idx1 $idx2] "%x" v
+            set p0 [expr {$v & 65535}]
+            set p1 [expr {($v >> 16) & 65535}]
+            puts -nonewline [format "%04X %04X " $p0 $p1]
+        }
+    }
+    puts ""
+}
+set base 0xC2000000
+for {set row 160} {$row < 240} {incr row} {
+    for {set b 0} {$b < 5} {incr b} {
+        set offset [expr {(row*640)+(b * 128)}]
+        set addr [format "0x%08X" [expr {$base + $offset}]]
+        create_hw_axi_txn -force fb_rd [get_hw_axis hw_axi_1] -type READ -address $addr -len 32
+        run_hw_axi [get_hw_axi_txns fb_rd]
+        set d [get_property DATA [get_hw_axi_txns fb_rd]]
+        for {set i 31} {$i >= 0} {incr i -1} {
+            set idx1 [expr {$i * 8}]
+            set idx2 [expr {$idx1 + 7}]
+            scan [string range $d $idx1 $idx2] "%x" v
+            set p0 [expr {$v & 65535}]
+            set p1 [expr {($v >> 16) & 65535}]
+            puts -nonewline [format "%04X %04X " $p0 $p1]
+        }
+    }
+    puts ""
+}
