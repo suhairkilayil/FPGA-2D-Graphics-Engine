@@ -1,0 +1,89 @@
+# ==========================================
+# GPU PIXEL ART ROBOT
+# Resolution: 320 x 240
+# RGB565 | 37 rectangle commands
+# Command BRAM base: 0xC0000000
+# ==========================================
+
+set commands {
+    {0   0   320 240 0x0841}
+    {0   194 320 46  0x2104}
+    {0   194 320 4   0x3A08}
+    {24  24  5   5   0xFFFF}
+    {58  48  4   4   0xFFFF}
+    {92  20  5   5   0xFFFF}
+    {245 28  5   5   0xFFFF}
+    {278 60  4   4   0xFFFF}
+    {220 82  4   4   0xFFFF}
+    {260 112 3   3   0xFFFF}
+    {244 42  28  28  0xFFE0}
+    {251 49  28  28  0x0841}
+    {132 42  56  8   0x07FF}
+    {155 50  10  20  0x07FF}
+    {112 70  96  68  0x7BEF}
+    {120 78  80  52  0xC618}
+    {126 92  20  20  0x001F}
+    {174 92  20  20  0x001F}
+    {132 98  8   8   0xFFFF}
+    {180 98  8   8   0xFFFF}
+    {145 119 30  6   0xF800}
+    {96  88  16  34  0x5AEB}
+    {208 88  16  34  0x5AEB}
+    {124 140 72  42  0x03EF}
+    {132 148 56  26  0x07FF}
+    {140 155 12  12  0xFFE0}
+    {168 155 12  12  0xF800}
+    {88  145 36  12  0x7BEF}
+    {78  157 18  28  0x5AEB}
+    {196 145 36  12  0x7BEF}
+    {224 157 18  28  0x5AEB}
+    {136 182 18  24  0x7BEF}
+    {166 182 18  24  0x7BEF}
+    {126 204 38  12  0xF800}
+    {156 204 38  12  0xF800}
+    {18  210 44  5   0x07E0}
+    {254 218 42  5   0x07E0}
+}
+
+set index 0
+
+foreach cmd $commands {
+
+    lassign $cmd x y w h color
+
+    set low [expr {
+        $x |
+        ($y << 9) |
+        ($w << 17) |
+        (($h & 0x3F) << 26)
+    }]
+
+    set high [expr {
+        (($h >> 6) & 3) |
+        ($color << 2)
+    }]
+
+    set low_hex  [format "%08X" $low]
+    set high_hex [format "%08X" $high]
+
+    set addr_low [format "0x%08X" [expr {0xC0000000 + $index * 8}]]
+    set addr_high [format "0x%08X" [expr {0xC0000004 + $index * 8}]]
+
+    set txn_low "robot_low_$index"
+    create_hw_axi_txn -force $txn_low [get_hw_axis hw_axi_1] \
+        -type write -address $addr_low -data $low_hex
+    run_hw_axi [get_hw_axi_txns $txn_low]
+
+    set txn_high "robot_high_$index"
+    create_hw_axi_txn -force $txn_high [get_hw_axis hw_axi_1] \
+        -type write -address $addr_high -data $high_hex
+    run_hw_axi [get_hw_axi_txns $txn_high]
+
+    incr index
+}
+
+puts "================================"
+puts "ROBOT COMMANDS WRITTEN"
+puts "Commands written: $index"
+puts "================================"
+
