@@ -84,7 +84,7 @@ FPGA-2D-Graphics-Engine/
 ├── TCL/
 ├── Results/
 │   └── framebuffer_output.png
-├── Documentation/
+├── python code/
 │
 ├── README.md
 └── .gitignore
