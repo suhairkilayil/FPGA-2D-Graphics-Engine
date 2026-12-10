@@ -1,0 +1,39 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Paste your complete framebuffer dump between the triple quotes
+hex_data = """
+ PASTE THE FRAME BUFFER HERE….
+"""
+
+# Remove whitespace and newlines
+hex_data = "".join(hex_data.split())
+
+# Decode 16-bit RGB565 pixels
+pixels = np.array([
+    int(hex_data[i:i+4], 16)
+    for i in range(0, len(hex_data)-3, 4)
+], dtype=np.uint16)
+
+WIDTH = 320
+HEIGHT = len(pixels) // WIDTH
+
+# Keep complete rows
+pixels = pixels[:WIDTH * HEIGHT]
+
+# RGB565 to RGB888
+r = ((pixels >> 11) & 0x1F) * 255 // 31
+g = ((pixels >> 5) & 0x3F) * 255 // 63
+b = (pixels & 0x1F) * 255 // 31
+
+image = np.stack([r, g, b], axis=-1)
+image = image.reshape(HEIGHT, WIDTH, 3).astype(np.uint8)
+
+# Display directly below this cell
+plt.figure(figsize=(12, 8))
+plt.imshow(image)
+plt.axis("off")
+plt.show()
+
+print("Image resolution:", WIDTH, "x", HEIGHT)
+print("Decoded pixels:", len(pixels))
