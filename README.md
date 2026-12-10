@@ -1,6 +1,14 @@
 # FPGA-2D-Graphics-Engine
 
-A Verilog-based FPGA 2D graphics engine designed to render rectangles using a command-driven architecture and a BRAM-based framebuffer.
+### Design and Implementation of a BRAM-Based 2D Graphics Processing Unit Using Verilog HDL
+
+A custom FPGA-based graphics engine that executes rectangle drawing commands through a dedicated command controller and renders graphics into a 320 × 240 RGB565 framebuffer.
+
+## About the Project
+
+This project focuses on designing and implementing a simple 2D Graphics Processing Unit (GPU) using Verilog HDL. The architecture uses a command-driven approach in which drawing instructions are stored in BRAM, fetched and decoded by an FSM-based command controller, and executed by a dedicated graphics engine.
+
+The graphics engine generates pixel addresses and writes RGB565 data into framebuffer memory to construct the final image. The design is simulated and tested on a Xilinx Artix-7 FPGA.
 
 ## Key Features
 
@@ -74,10 +82,8 @@ FPGA-2D-Graphics-Engine/
 │   └── gpu.xdc
 │
 ├── TCL/
-│
 ├── Results/
 │   └── framebuffer_output.png
-│
 ├── Documentation/
 │
 ├── README.md
