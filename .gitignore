@@ -1,0 +1,27 @@
+
+# Vivado project temporary files
+.Xil/
+*.jou
+*.log
+*.str
+*.backup.*
+*.tmp
+
+# Simulation outputs
+*.wdb
+*.vcd
+xsim.dir/
+*.pb
+
+# Generated synthesis and implementation files
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
